@@ -40,6 +40,7 @@ class Raty {
       precision: false,
       readOnly: false,
       round: { down: 0.25, full: 0.6, up: 0.76 },
+      rtl: false,
       score: undefined,
       scoreName: 'score',
       single: false,
@@ -557,7 +558,13 @@ class Raty {
 
     if (this.opt.half) {
       const size = this._getWidth();
-      const percent = parseFloat((evt.pageX - icon.getBoundingClientRect().x) / size);
+
+      let xOffset = (evt.pageX - icon.getBoundingClientRect().x);
+      if (this.opt.rtl) {
+        xOffset = (icon.getBoundingClientRect().x + size) - evt.pageX;
+      }
+
+      const percent = parseFloat(xOffset / size);
 
       score = score - 1 + percent;
     }
